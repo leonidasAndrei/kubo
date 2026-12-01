@@ -1,0 +1,13 @@
+# Python / Flask
+backend/venv/
+__pycache__/
+*.py[cod]
+backend/instance/
+*.db
+*.sqlite3
+.env
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+.DS_Store
