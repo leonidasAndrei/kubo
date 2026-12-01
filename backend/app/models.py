@@ -76,3 +76,35 @@ class User(db.Model):
             "room_rent_share": self.room_rent_share,
             "chore_points": self.chore_points,
         }
+
+class Memo(db.Model):
+    __tablename__ = "memos"
+
+    id = db.Column(db.Integer, primary_key=True)
+    apartment_id = db.Column(db.Integer, db.ForeignKey("apartments.id"), nullable=False)
+    author_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+
+    # Categories: 'info', 'shopping', 'guest_alert', 'event'
+    memo_type = db.Column(db.String(30), nullable=False)
+    title = db.Column(db.String(150), nullable=False)
+    details = db.Column(db.Text, nullable=True)
+    event_date = db.Column(db.String(50), nullable=True)  # ISO date/datetime string (e.g. '2026-12-05')
+    is_resolved = db.Column(db.Boolean, default=False)    # Checkbox state for 'shopping' items
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # Relationship to fetch author's name directly
+    author = db.relationship("User", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "apartment_id": self.apartment_id,
+            "author_id": self.author_id,
+            "author_name": self.author.name if self.author else "Unknown",
+            "memo_type": self.memo_type,
+            "title": self.title,
+            "details": self.details,
+            "event_date": self.event_date,
+            "is_resolved": self.is_resolved,
+            "created_at": self.created_at.isoformat(),
+        }

@@ -1,6 +1,6 @@
 from werkzeug.security import generate_password_hash
 from app import create_app
-from app.models import db, Apartment, User
+from app.models import db, Apartment, User, Memo
 
 app = create_app()
 
@@ -63,8 +63,52 @@ def seed_database():
         db.session.add_all([andrei, giada, ilaria])
         db.session.commit()
 
+        # 3. Seed sample Bulletin Board items across all 4 types
+        sample_memos = [
+            Memo(
+                apartment_id=apt.id,
+                author_id=andrei.id,
+                memo_type="info",
+                title="Boiler maintenance on Thursday",
+                details="Technician arriving between 09:30 and 11:00. Someone needs to stay home.",
+            ),
+            Memo(
+                apartment_id=apt.id,
+                author_id=giada.id,
+                memo_type="shopping",
+                title="Dishwasher tablets & sponges",
+                is_resolved=False,
+            ),
+            Memo(
+                apartment_id=apt.id,
+                author_id=giada.id,
+                memo_type="shopping",
+                title="Espresso coffee beans (1kg)",
+                is_resolved=True,
+            ),
+            Memo(
+                apartment_id=apt.id,
+                author_id=ilaria.id,
+                memo_type="guest_alert",
+                title="Cousin visiting from Bologna",
+                details="Sleeping on the living room sofa Friday night.",
+                event_date="2026-12-04",
+            ),
+            Memo(
+                apartment_id=apt.id,
+                author_id=andrei.id,
+                memo_type="event",
+                title="Apartment Carbonara Night",
+                details="Everyone pitches in €5 for ingredients.",
+                event_date="2026-12-06",
+            ),
+        ]
+
+        db.session.add_all(sample_memos)
+        db.session.commit()
         print(f"Seeded apartment: '{apt.name}' (Invite Code: {apt.invite_code})")
-        print("Seeded members: Andrei (Admin), Giada, Luca (Out of town)")
+        print("Seeded members: Andrei (Admin), Giada, Ilaria (Out of town)")
+        print("Seeded 5 bulletin board memos")
 
 
 if __name__ == "__main__":
