@@ -1,6 +1,7 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
 from .models import db, Apartment
+from .routes.auth import auth_bp
 
 
 def create_app():
@@ -12,12 +13,14 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # Allow React dev server to talk to Flask
-    CORS(app, resources={r"/api/*": {"origins": "http://localhost:5173"}})
+    CORS(app, resources={r"/*": {"origins": "http://localhost:5173"}})
 
     # Initialize SQLite with Flask
     db.init_app(app)
 
-    # Simple health-check endpoint to verify backend is alive
+    # Register Blueprints
+    app.register_blueprint(auth_bp)
+
     @app.route("/health", methods=["GET"])
     def health_check():
         return jsonify({"status": "ok", "app": "Kubo API", "phase": 1}), 200
@@ -32,7 +35,6 @@ def create_app():
         data["members"] = [member.to_dict() for member in apt.members]
         return jsonify(data), 200
 
-    # Create database tables if they don't exist yet
     with app.app_context():
         db.create_all()
 
