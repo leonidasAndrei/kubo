@@ -1,5 +1,6 @@
-import { BrowserRouter, Routes, Route, NavLink, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import Sidebar from "./components/Sidebar";
 import AuthPage from "./pages/AuthPage";
 import Dashboard from "./pages/Dashboard";
 import Treasury from "./pages/Treasury";
@@ -9,7 +10,7 @@ import UserProfile from "./pages/UserProfile";
 import AdminCentre from "./pages/AdminCentre";
 
 function AppShell() {
-  const { user, apartment, logout } = useAuth();
+  const { user } = useAuth();
 
   // Block access to app screens until logged in, in an apartment, and rules accepted
   if (!user || !user.apartment_id || !user.rules_accepted) {
@@ -19,19 +20,7 @@ function AppShell() {
   return (
     <BrowserRouter>
       <div className="app-layout">
-        <nav className="sidebar">
-          <h2>Kubo</h2>
-          <small>{apartment?.name}</small>
-
-          <NavLink to="/">Dashboard</NavLink>
-          <NavLink to="/treasury">Treasury</NavLink>
-          <NavLink to="/bulletin">Bulletin Board</NavLink>
-          <NavLink to="/rent">Rent Tracker</NavLink>
-          <NavLink to="/user">User Profile</NavLink>
-          {user.is_admin && <NavLink to="/admin">Admin Centre</NavLink>}
-
-          <button onClick={logout} className="logout-btn">Logout ({user.name})</button>
-        </nav>
+        <Sidebar />
 
         <main className="main-content">
           <Routes>
@@ -39,11 +28,9 @@ function AppShell() {
             <Route path="/treasury" element={<Treasury />} />
             <Route path="/bulletin" element={<BulletinBoard />} />
             <Route path="/rent" element={<RentTracker />} />
-            <Route path="/user" element={<UserProfile />} />
-            <Route
-              path="/admin"
-              element={user.is_admin ? <AdminCentre /> : <Navigate to="/" />}
-            />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/admin" element={<AdminCentre />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
       </div>
