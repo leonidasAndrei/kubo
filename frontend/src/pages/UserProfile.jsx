@@ -12,7 +12,6 @@ export default function UserProfile() {
     setMessage("");
     try {
       const res = await apiPatch(`/user/${user.id}/out-of-town`);
-      // Update user in context + sync member entry inside apartment object
       const updatedMembers = apartment.members.map((m) =>
         m.id === user.id ? res.user : m
       );

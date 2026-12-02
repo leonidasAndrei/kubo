@@ -1,8 +1,21 @@
 from flask import Blueprint, request, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
-from ..models import db, User, Apartment
+from ..models import db, User, Apartment, generate_invite_code
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
+
+
+def get_unique_invite_code():
+    while True:
+        code = generate_invite_code()
+        if not Apartment.query.filter_by(invite_code=code).first():
+            return code
+
+
+def serialize_apartment(apt):
+    data = apt.to_dict()
+    data["members"] = [m.to_dict() for m in apt.members]
+    return data
 
 
 @auth_bp.route("/register", methods=["POST"])
@@ -39,10 +52,7 @@ def login():
     if not user or not check_password_hash(user.password_hash, password):
         return jsonify({"error": "Invalid email or password."}), 401
 
-    apartment_data = None
-    if user.apartment:
-        apartment_data = user.apartment.to_dict()
-        apartment_data["members"] = [m.to_dict() for m in user.apartment.members]
+    apartment_data = serialize_apartment(user.apartment) if user.apartment else None
 
     return jsonify({
         "message": "Login successful.",
@@ -64,7 +74,16 @@ def create_apartment():
     if not apt_name:
         return jsonify({"error": "Apartment name is required."}), 400
 
-    apt = Apartment(name=apt_name)
+    try:
+        max_members = max(1, int(data.get("max_members", 4)))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Invalid max_members value."}), 400
+
+    apt = Apartment(
+        name=apt_name,
+        invite_code=get_unique_invite_code(),
+        max_members=max_members,
+    )
     if rules_text:
         apt.rules_text = rules_text
 
@@ -77,13 +96,10 @@ def create_apartment():
     user.rules_accepted = True
     db.session.commit()
 
-    apt_data = apt.to_dict()
-    apt_data["members"] = [m.to_dict() for m in apt.members]
-
     return jsonify({
         "message": "Apartment created.",
         "user": user.to_dict(),
-        "apartment": apt_data,
+        "apartment": serialize_apartment(apt),
     }), 201
 
 
@@ -100,21 +116,25 @@ def join_apartment():
     apt = Apartment.query.filter_by(invite_code=invite_code).first()
     if not apt:
         return jsonify({"error": "Invalid invite code."}), 404
+
     if apt.is_closed:
-        return jsonify({"error": "This apartment has been closed by the admin."}), 403
+        reason_suffix = f" Reason: {apt.close_reason}" if apt.close_reason else ""
+        return jsonify({"error": f"This apartment is currently closed.{reason_suffix}"}), 403
+
+    if len(apt.members) >= apt.max_members:
+        return jsonify({
+            "error": f"This apartment is full ({len(apt.members)}/{apt.max_members} members)."
+        }), 403
 
     user.apartment_id = apt.id
     user.is_admin = False
     user.rules_accepted = False  # Must accept apartment rules before accessing screens
     db.session.commit()
 
-    apt_data = apt.to_dict()
-    apt_data["members"] = [m.to_dict() for m in apt.members]
-
     return jsonify({
         "message": f"Joined {apt.name}.",
         "user": user.to_dict(),
-        "apartment": apt_data,
+        "apartment": serialize_apartment(apt),
     }), 200
 
 

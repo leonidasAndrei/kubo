@@ -24,6 +24,8 @@ def regenerate_invite_code(apartment_id):
     _, apt = verify_admin(data.get("admin_id"), apartment_id)
     if not apt:
         return jsonify({"error": "Admin privileges required."}), 403
+    if len(apt.members) >= apt.max_members:
+        return jsonify({"error": "Apartment is at maximum capacity."}), 400
 
     while True:
         new_code = generate_invite_code()
@@ -80,14 +82,44 @@ def transfer_admin(apartment_id):
         "apartment": serialize_apartment(apt),
     }), 200
 
-
-@admin_bp.route("/<int:apartment_id>/close", methods=["POST"])
-def close_apartment(apartment_id):
+@admin_bp.route("/<int:apartment_id>/status", methods=["PATCH"])
+def update_apartment_status(apartment_id):
     data = request.get_json() or {}
     _, apt = verify_admin(data.get("admin_id"), apartment_id)
     if not apt:
         return jsonify({"error": "Admin privileges required."}), 403
 
-    apt.is_closed = True
+    is_closed = bool(data.get("is_closed", False))
+    reason = (data.get("reason") or "").strip()
+
+    if is_closed and not reason:
+        return jsonify({"error": "Please provide a reason for closing the apartment."}), 400
+
+    apt.is_closed = is_closed
+    apt.close_reason = reason if is_closed else None
+    db.session.commit()
+
+    return jsonify({"apartment": serialize_apartment(apt)}), 200
+
+@admin_bp.route("/<int:apartment_id>/capacity", methods=["PATCH"])
+def update_capacity(apartment_id):
+    data = request.get_json() or {}
+    _, apt = verify_admin(data.get("admin_id"), apartment_id)
+    if not apt:
+        return jsonify({"error": "Admin privileges required."}), 403
+
+    try:
+        new_max = int(data.get("max_members", 4))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Invalid member limit."}), 400
+
+    if new_max < 1:
+        return jsonify({"error": "Apartment must allow at least 1 member."}), 400
+    if new_max < len(apt.members):
+        return jsonify({
+            "error": f"Cannot set limit to {new_max}; apartment already has {len(apt.members)} members."
+        }), 400
+
+    apt.max_members = new_max
     db.session.commit()
     return jsonify({"apartment": serialize_apartment(apt)}), 200

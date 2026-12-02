@@ -25,12 +25,17 @@ class Apartment(db.Model):
         db.Text,
         default="1. Clean up after cooking.\n2. Respect quiet hours after 22:00.\n3. Have fun.",
     )
-    rent_mode = db.Column(db.String(20), default="collector")  # 'collector' or 'direct'
+    rent_payment_mode = db.Column(db.String(30), default="single_collector")  # 'single_collector' or 'direct_payment'
+    rent_collector_id = db.Column(db.Integer, nullable=True)
+    rent_due_day = db.Column(db.Integer, default=5)
+    
     is_closed = db.Column(db.Boolean, default=False)
+    close_reason = db.Column(db.String(255), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.now(timezone.utc))
 
     # Relationship: an apartment has many roommates (users)
     members = db.relationship("User", backref="apartment", lazy=True)
+    max_members = db.Column(db.Integer, default=4)
 
     def to_dict(self):
         return {
@@ -38,9 +43,13 @@ class Apartment(db.Model):
             "name": self.name,
             "invite_code": self.invite_code,
             "rules_text": self.rules_text,
-            "rent_mode": self.rent_mode,
             "is_closed": self.is_closed,
+            "close_reason": self.close_reason,
+            "rent_payment_mode": self.rent_payment_mode,
+            "rent_collector_id": self.rent_collector_id,
+            "rent_due_day": self.rent_due_day,
             "member_count": len(self.members),
+            "max_members": self.max_members,
         }
 
 
@@ -90,7 +99,7 @@ class Memo(db.Model):
     details = db.Column(db.Text, nullable=True)
     event_date = db.Column(db.String(50), nullable=True)  # ISO date/datetime string (e.g. '2026-12-05')
     is_resolved = db.Column(db.Boolean, default=False)    # Checkbox state for 'shopping' items
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=datetime.now(timezone.utc))
 
     # Relationship to fetch author's name directly
     author = db.relationship("User", lazy=True)
@@ -107,4 +116,29 @@ class Memo(db.Model):
             "event_date": self.event_date,
             "is_resolved": self.is_resolved,
             "created_at": self.created_at.isoformat(),
+        }
+
+class RentPayment(db.Model):
+    __tablename__ = "rent_payments"
+
+    id = db.Column(db.Integer, primary_key=True)
+    apartment_id = db.Column(db.Integer, db.ForeignKey("apartments.id"), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    month = db.Column(db.String(7), nullable=False)  # Format: 'YYYY-MM', e.g., '2026-12'
+    amount_due = db.Column(db.Float, nullable=False)
+    is_paid = db.Column(db.Boolean, default=False)
+    paid_at = db.Column(db.DateTime, nullable=True)
+
+    user = db.relationship("User", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "apartment_id": self.apartment_id,
+            "user_id": self.user_id,
+            "user_name": self.user.name if self.user else "Unknown",
+            "month": self.month,
+            "amount_due": self.amount_due,
+            "is_paid": self.is_paid,
+            "paid_at": self.paid_at.isoformat() if self.paid_at else None,
         }
