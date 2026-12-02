@@ -13,4 +13,4 @@ frontend/dist/
 .DS_Store
 
 #Others
-.http
+*.http
