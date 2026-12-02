@@ -37,6 +37,9 @@ class Apartment(db.Model):
     members = db.relationship("User", backref="apartment", lazy=True)
     max_members = db.Column(db.Integer, default=4)
 
+    slacker_tax_enabled = db.Column(db.Boolean, default=False)
+    slacker_point_value = db.Column(db.Float, default=0.50)
+
     def to_dict(self):
         return {
             "id": self.id,
@@ -50,6 +53,8 @@ class Apartment(db.Model):
             "rent_due_day": self.rent_due_day,
             "member_count": len(self.members),
             "max_members": self.max_members,
+            "slacker_tax_enabled": self.slacker_tax_enabled,
+            "slacker_point_value": self.slacker_point_value,
         }
 
 
@@ -141,4 +146,48 @@ class RentPayment(db.Model):
             "amount_due": self.amount_due,
             "is_paid": self.is_paid,
             "paid_at": self.paid_at.isoformat() if self.paid_at else None,
+        }
+
+class Chore(db.Model):
+    __tablename__ = "chores"
+
+    id = db.Column(db.Integer, primary_key=True)
+    apartment_id = db.Column(db.Integer, db.ForeignKey("apartments.id"), nullable=False)
+    title = db.Column(db.String(120), nullable=False)
+    points = db.Column(db.Integer, nullable=False, default=5)
+    frequency = db.Column(db.String(50), default="As needed")
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "apartment_id": self.apartment_id,
+            "title": self.title,
+            "points": self.points,
+            "frequency": self.frequency,
+        }
+
+
+class ChoreLog(db.Model):
+    __tablename__ = "chore_logs"
+
+    id = db.Column(db.Integer, primary_key=True)
+    apartment_id = db.Column(db.Integer, db.ForeignKey("apartments.id"), nullable=False)
+    chore_id = db.Column(db.Integer, db.ForeignKey("chores.id"), nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    chore_title = db.Column(db.String(120), nullable=False)
+    points_earned = db.Column(db.Integer, nullable=False)
+    completed_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    user = db.relationship("User", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "apartment_id": self.apartment_id,
+            "chore_id": self.chore_id,
+            "user_id": self.user_id,
+            "user_name": self.user.name if self.user else "Unknown",
+            "chore_title": self.chore_title,
+            "points_earned": self.points_earned,
+            "completed_at": self.completed_at.isoformat(),
         }

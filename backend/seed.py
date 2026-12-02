@@ -1,18 +1,16 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from werkzeug.security import generate_password_hash
 from app import create_app
-from app.models import db, Apartment, User, Memo, RentPayment
+from app.models import db, Apartment, User, Memo, RentPayment, Chore
 
 app = create_app()
 
 
 def seed_database():
     with app.app_context():
-        # Clear existing tables so you can re-run seed.py cleanly anytime
         db.drop_all()
         db.create_all()
 
-        # 1. Create a dummy apartment
         apt = Apartment(
             name="Via Emilia Centro 42",
             invite_code="KUBO-MODENA",
@@ -24,11 +22,12 @@ def seed_database():
             max_members=4,
             rent_payment_mode="single_collector",
             rent_due_day=5,
+            slacker_tax_enabled=False,
+            slacker_point_value=0.50,
         )
         db.session.add(apt)
-        db.session.flush()  # Assigns apt.id
+        db.session.flush()
 
-        # 2. Create 3 dummy roommates (1 Admin + 2 Members)
         andrei = User(
             name="Andrei",
             email="andrei@kubo.it",
@@ -36,7 +35,7 @@ def seed_database():
             apartment_id=apt.id,
             is_admin=True,
             rules_accepted=True,
-            room_rent_share=420.0,  # Bigger single room
+            room_rent_share=420.0,
             chore_points=35,
         )
 
@@ -57,19 +56,17 @@ def seed_database():
             password_hash=generate_password_hash("password123"),
             apartment_id=apt.id,
             is_admin=False,
-            rules_accepted=False,  # Useful for testing the rules gate
-            is_out_of_town=True,   # Useful for testing out-of-town splits
+            rules_accepted=False,
+            is_out_of_town=True,
             room_rent_share=360.0,
             chore_points=10,
         )
 
         db.session.add_all([andrei, giada, ilaria])
-        db.session.flush()  # Assigns user IDs
+        db.session.flush()
 
-        # Set Andrei as the single rent collector
         apt.rent_collector_id = andrei.id
 
-        # 3. Seed sample Bulletin Board items across all 4 types
         sample_memos = [
             Memo(
                 apartment_id=apt.id,
@@ -110,7 +107,6 @@ def seed_database():
             ),
         ]
 
-        # 4. Seed December 2026 Rent Ledger
         sample_rent = [
             RentPayment(
                 apartment_id=apt.id,
@@ -118,7 +114,7 @@ def seed_database():
                 month="2026-12",
                 amount_due=420.0,
                 is_paid=True,
-                paid_at=datetime.utcnow(),
+                paid_at=datetime.now(timezone.utc),
             ),
             RentPayment(
                 apartment_id=apt.id,
@@ -126,7 +122,7 @@ def seed_database():
                 month="2026-12",
                 amount_due=360.0,
                 is_paid=True,
-                paid_at=datetime.utcnow(),
+                paid_at=datetime.now(timezone.utc),
             ),
             RentPayment(
                 apartment_id=apt.id,
@@ -137,12 +133,16 @@ def seed_database():
             ),
         ]
 
-        db.session.add_all(sample_memos + sample_rent)
-        db.session.commit()
+        sample_chores = [
+            Chore(apartment_id=apt.id, title="Clean Shared Bathroom", points=15, frequency="Weekly"),
+            Chore(apartment_id=apt.id, title="Mop Kitchen & Hallway", points=10, frequency="Weekly"),
+            Chore(apartment_id=apt.id, title="Take Out TARI / Recycling", points=5, frequency="Tue & Fri"),
+            Chore(apartment_id=apt.id, title="Empty Dishwasher", points=3, frequency="As needed"),
+        ]
 
-        print(f"Seeded apartment: '{apt.name}' (Invite Code: {apt.invite_code}, Max: {apt.max_members})")
-        print("Seeded members: Andrei (Admin & Collector), Giada, Ilaria (Out of town)")
-        print("Seeded 5 bulletin board memos & December 2026 rent ledger")
+        db.session.add_all(sample_memos + sample_rent + sample_chores)
+        db.session.commit()
+        print("Database seeded cleanly!")
 
 
 if __name__ == "__main__":

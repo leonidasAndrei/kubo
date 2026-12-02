@@ -6,6 +6,7 @@ from .routes.bulletin import bulletin_bp
 from .routes.user import user_bp
 from .routes.admin import admin_bp
 from .routes.rent import rent_bp
+from .routes.chores import chores_bp
 
 
 def create_app():
@@ -28,6 +29,7 @@ def create_app():
     app.register_blueprint(user_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(rent_bp)
+    app.register_blueprint(chores_bp)
 
     @app.route("/health", methods=["GET"])
     def health_check():
