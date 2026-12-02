@@ -191,3 +191,79 @@ class ChoreLog(db.Model):
             "points_earned": self.points_earned,
             "completed_at": self.completed_at.isoformat(),
         }
+
+class Expense(db.Model):
+    __tablename__ = "expenses"
+
+    id = db.Column(db.Integer, primary_key=True)
+    apartment_id = db.Column(db.Integer, db.ForeignKey("apartments.id"), nullable=False)
+    paid_by_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    title = db.Column(db.String(150), nullable=False)
+    category = db.Column(db.String(50), default="General")  # e.g. 'Utilities', 'Groceries', 'Internet', 'TARI'
+    total_amount = db.Column(db.Float, nullable=False)
+    split_type = db.Column(db.String(30), default="equal")  # 'equal', 'present_only', 'custom'
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    paid_by = db.relationship("User", foreign_keys=[paid_by_id], lazy=True)
+    shares = db.relationship("ExpenseShare", backref="expense", cascade="all, delete-orphan", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "apartment_id": self.apartment_id,
+            "paid_by_id": self.paid_by_id,
+            "paid_by_name": self.paid_by.name if self.paid_by else "Unknown",
+            "title": self.title,
+            "category": self.category,
+            "total_amount": round(self.total_amount, 2),
+            "split_type": self.split_type,
+            "created_at": self.created_at.isoformat(),
+            "shares": [s.to_dict() for s in self.shares],
+        }
+
+
+class ExpenseShare(db.Model):
+    __tablename__ = "expense_shares"
+
+    id = db.Column(db.Integer, primary_key=True)
+    expense_id = db.Column(db.Integer, db.ForeignKey("expenses.id"), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    amount_owed = db.Column(db.Float, nullable=False)
+
+    user = db.relationship("User", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "user_id": self.user_id,
+            "user_name": self.user.name if self.user else "Unknown",
+            "amount_owed": round(self.amount_owed, 2),
+        }
+
+
+class Settlement(db.Model):
+    __tablename__ = "settlements"
+
+    id = db.Column(db.Integer, primary_key=True)
+    apartment_id = db.Column(db.Integer, db.ForeignKey("apartments.id"), nullable=False)
+    from_user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    to_user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    amount = db.Column(db.Float, nullable=False)
+    note = db.Column(db.String(150), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    from_user = db.relationship("User", foreign_keys=[from_user_id], lazy=True)
+    to_user = db.relationship("User", foreign_keys=[to_user_id], lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "apartment_id": self.apartment_id,
+            "from_user_id": self.from_user_id,
+            "from_user_name": self.from_user.name if self.from_user else "Unknown",
+            "to_user_id": self.to_user_id,
+            "to_user_name": self.to_user.name if self.to_user else "Unknown",
+            "amount": round(self.amount, 2),
+            "note": self.note,
+            "created_at": self.created_at.isoformat(),
+        }
