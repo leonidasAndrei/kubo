@@ -360,7 +360,7 @@ export default function BulletinBoard() {
           <form onSubmit={handleCreateChore} className="chore-add-bar">
             <input
               type="text"
-              placeholder="New task (e.g. Clean oven)..."
+              placeholder="New task"
               value={choreTitle}
               onChange={(e) => setChoreTitle(e.target.value)}
               required

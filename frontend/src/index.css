@@ -1298,3 +1298,158 @@ button:disabled {
   font-weight: 700;
   box-shadow: none !important;
 }
+
+
+/* =========================================================
+   TREASURY & SMART SPLIT ENHANCEMENTS
+   ========================================================= */
+
+.payer-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.65rem;
+}
+
+.payer-select-wrap select {
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.2rem;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+.split-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.split-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.25rem;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  transition: all 0.16s ease;
+}
+
+.split-card:hover {
+  background: #ebe3d8;
+  border-color: #d6c9b8;
+}
+
+.split-card.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--text-main);
+  box-shadow: 0 3px 10px rgba(200, 90, 50, 0.14);
+}
+
+.split-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.split-card.active .split-card-top {
+  color: var(--primary);
+}
+
+.split-card small {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+
+.custom-split-drawer {
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.debt-transfer-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.debt-transfer-card:last-child {
+  margin-bottom: 0;
+}
+
+.debt-flow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.debt-arrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.expense-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.expense-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.expense-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.share-chip {
+  font-size: 0.76rem;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+}
+
+.share-chip strong {
+  color: var(--text-main);
+}
+
+@media (max-width: 780px) {
+  .split-mode-grid {
+    grid-template-columns: 1fr;
+  }
+}

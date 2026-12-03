@@ -365,7 +365,6 @@ export default function RentTracker() {
             </span>
             Roommate Shares ({formatMonthLabel(month)})
           </h3>
-          <span className="muted">Unequal room pricing supported</span>
         </div>
 
         <ul className="memo-list">
