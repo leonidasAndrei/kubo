@@ -1453,3 +1453,251 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   USER PROFILE PASSPORT & RESIDENCY TILES
+   ========================================================= */
+
+.profile-hero-card {
+  background: linear-gradient(125deg, #ffffff 55%, var(--sage-soft) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-avatar-xl {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), #e07a54);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(200, 90, 50, 0.28);
+  flex-shrink: 0;
+}
+
+.profile-quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.leave-flat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.leave-flat-btn:hover {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.profile-stats-grid > .card {
+  margin-bottom: 0;
+  padding: 1.1rem 1.2rem;
+}
+
+.stat-tile-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+}
+
+@media (max-width: 1024px) {
+  .profile-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.presence-switch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.presence-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.presence-label.active-home {
+  color: var(--sage);
+  font-weight: 700;
+}
+
+.presence-label.active-away {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.graphical-switch {
+  position: relative;
+  width: 56px;
+  height: 30px;
+  border-radius: 999px;
+  padding: 3px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+}
+
+.graphical-switch.is-home {
+  background-color: var(--sage);
+}
+
+.graphical-switch.is-home:hover {
+  background-color: #345c49;
+}
+
+.graphical-switch.is-away {
+  background-color: #d97706;
+}
+
+.graphical-switch.is-away:hover {
+  background-color: #b45309;
+}
+
+.switch-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.graphical-switch.is-home .switch-thumb {
+  transform: translateX(0);
+  color: var(--sage);
+}
+
+.graphical-switch.is-away .switch-thumb {
+  transform: translateX(26px);
+  color: #d97706;
+}
+
+.edit-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.edit-profile-btn:hover {
+  background: var(--bg-subtle);
+  border-color: #d5c9ba;
+}
+
+.charter-full-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sage);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem 1.35rem;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+/* =========================================================
+   OPTION 2: INLINE IDENTITY EDIT ICON & BOTTOM LEAVE STRIP
+   ========================================================= */
+
+.inline-edit-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.16s ease;
+}
+
+.inline-edit-icon:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #f3c6b5;
+}
+
+.inline-edit-icon.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.profile-danger-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px dashed #e5c6c6;
+  border-radius: var(--radius-md);
+  background: rgba(254, 226, 226, 0.22);
+}

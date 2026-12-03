@@ -33,3 +33,32 @@ def leave_apartment(user_id):
     db.session.commit()
 
     return jsonify({"message": "Left apartment.", "user": user.to_dict()}), 200
+
+@user_bp.route("/<int:user_id>", methods=["PATCH", "PUT"])
+def update_user(user_id):
+    user = db.session.get(User, user_id)
+    if not user:
+        return jsonify({"error": "User not found."}), 404
+
+    data = request.get_json() or {}
+
+    if "name" in data:
+        name = (data["name"] or "").strip()
+        if not name:
+            return jsonify({"error": "Name cannot be empty."}), 400
+        user.name = name
+
+    if "email" in data:
+        email = (data["email"] or "").strip().lower()
+        if not email:
+            return jsonify({"error": "Email cannot be empty."}), 400
+        existing = User.query.filter(User.email == email, User.id != user.id).first()
+        if existing:
+            return jsonify({"error": "Email is already in use."}), 400
+        user.email = email
+
+    if "is_out_of_town" in data:
+        user.is_out_of_town = bool(data["is_out_of_town"])
+
+    db.session.commit()
+    return jsonify({"user": user.to_dict()}), 200

@@ -89,6 +89,7 @@ class User(db.Model):
             "is_out_of_town": self.is_out_of_town,
             "room_rent_share": self.room_rent_share,
             "chore_points": self.chore_points,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
         }
 
 class Memo(db.Model):
