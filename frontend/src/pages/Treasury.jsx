@@ -247,9 +247,9 @@ export default function Treasury() {
           </ul>
         </section>
 
-        {/* Simplified Debts ("Who Pays Whom") */}
+        {/* Simplified Debts */}
         <section className="card">
-          <h3>Who Pays Whom (Simplified)</h3>
+          <h3>Who Pays Whom</h3>
           {treasury.simplified_debts.length === 0 ? (
             <p className="muted">Everyone is settled up!</p>
           ) : (
