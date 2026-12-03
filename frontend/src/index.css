@@ -1161,3 +1161,140 @@ button:disabled {
   background: transparent;
   color: var(--text-main);
 }
+
+/* =========================================================
+   RENT TRACKER ENHANCEMENTS
+   ========================================================= */
+
+.month-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-btn {
+  background: transparent;
+  color: var(--text-main);
+  padding: 0.4rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--primary);
+}
+
+.month-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.4rem;
+}
+
+.month-display input[type="month"] {
+  border: none;
+  padding: 0.25rem 0.3rem;
+  font-weight: 700;
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.routing-banner {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  margin-top: 0.35rem;
+}
+
+.routing-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.rent-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rent-ledger-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rent-user-col {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+  min-width: 220px;
+}
+
+.rent-share-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+
+.rent-action-col {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.rent-amount-tag {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  min-width: 78px;
+  text-align: right;
+}
+
+.shares-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+}
+
+.share-input-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.euro-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 0.55rem;
+}
+
+.euro-input-wrap input {
+  border: none;
+  width: 100%;
+  padding: 0.45rem 0.2rem;
+  font-weight: 700;
+  box-shadow: none !important;
+}

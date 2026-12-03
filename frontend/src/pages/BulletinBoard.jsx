@@ -11,7 +11,7 @@ import {
   Archive,
   RotateCcw,
   Trash2,
-  Send,
+  Pin,
   Flame,
   Coins,
   Plane,
@@ -26,7 +26,7 @@ const MEMO_TYPES = [
   { id: "info", label: "House Notice", icon: Megaphone, placeholder: "Announcement title" },
   { id: "shopping", label: "Shopping", icon: ShoppingCart, placeholder: "Item to buy" },
   { id: "guest_alert", label: "Guest Alert", icon: UserPlus, placeholder: "Who is visiting?" },
-  { id: "event", label: "Flat Event", icon: Calendar, placeholder: "Event name" },
+  { id: "event", label: "Event", icon: Calendar, placeholder: "Event name" },
 ];
 
 export default function BulletinBoard() {
@@ -325,7 +325,7 @@ export default function BulletinBoard() {
           )}
 
           <button type="submit" className="btn-with-icon">
-            <Send size={15} />
+            <Pin size={15} />
             <span>Post</span>
           </button>
         </div>
@@ -674,7 +674,7 @@ export default function BulletinBoard() {
           )}
         </section>
 
-        {/* 3. Flat Events */}
+        {/* 3. Events */}
         <section className="card hover-lift">
           <div className="card-header-row">
             <h3>
