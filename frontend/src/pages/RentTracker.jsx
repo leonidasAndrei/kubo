@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 import {
   Receipt,
   Calendar,
@@ -8,12 +10,10 @@ import {
   Building2,
   CheckCircle2,
   Clock,
-  SlidersHorizontal,
   Sparkles,
-  Save,
   Users,
-  Euro,
   Check,
+  ArrowRight
 } from "lucide-react";
 import { apiGet, apiPatch } from "../api/client";
 import { useAuth } from "../context/AuthContext";
@@ -454,127 +454,11 @@ export default function RentTracker() {
       </section>
 
       {/* ADMIN CONFIGURATION PANEL */}
+      
       {user.is_admin && (
-        <section className="card card-accent-terracotta">
-          <div className="card-header-row">
-            <h3>
-              <span className="icon-box icon-box-terracotta">
-                <SlidersHorizontal size={17} />
-              </span>
-              Admin: Payment Mode & Room Rent Shares
-            </h3>
-            <button
-              type="button"
-              className="archive-btn"
-              onClick={handleEqualizeShares}
-              title="Split total rent equally across all roommates"
-            >
-              Split Equally
-            </button>
-          </div>
-
-          <form onSubmit={handleSaveConfig} className="composer-form">
-            {/* Segmented Mode Picker */}
-            <div className="segmented-tabs" style={{ maxWidth: "460px", marginBottom: "0.25rem" }}>
-              <button
-                type="button"
-                className={mode === "single_collector" ? "seg-tab active" : "seg-tab"}
-                onClick={() => setMode("single_collector")}
-              >
-                <span className="btn-with-icon">
-                  <UserCheck size={15} /> Single Collector
-                </span>
-              </button>
-              <button
-                type="button"
-                className={mode === "direct_payment" ? "seg-tab active" : "seg-tab"}
-                onClick={() => setMode("direct_payment")}
-              >
-                <span className="btn-with-icon">
-                  <Building2 size={15} /> Direct to Landlord
-                </span>
-              </button>
-            </div>
-
-            <div className="form-row">
-              {mode === "single_collector" && (
-                <div>
-                  <label>
-                    <small><strong>Designated Collector: </strong></small>
-                  </label>
-                  <select
-                    value={collectorId}
-                    onChange={(e) => setCollectorId(e.target.value)}
-                    required
-                  >
-                    <option value="">Select roommate...</option>
-                    {rentData?.payments.map((p) => (
-                      <option key={p.user_id} value={p.user_id}>
-                        {p.user_name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              <div>
-                <label>
-                  <small><strong>Monthly Due Day (1–31): </strong></small>
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  max="31"
-                  value={dueDay}
-                  onChange={(e) => setDueDay(e.target.value)}
-                  style={{ width: "80px" }}
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Room Share Inputs Grid */}
-            <div className="shares-edit-grid">
-              {rentData?.payments.map((p) => (
-                <div key={p.user_id} className="share-input-card">
-                  <label>
-                    <strong>{p.user_name}</strong>
-                  </label>
-                  <div className="euro-input-wrap">
-                    <Euro size={14} className="muted" />
-                    <input
-                      type="number"
-                      step="0.01"
-                      min="0"
-                      value={shares[p.user_id] ?? ""}
-                      onChange={(e) =>
-                        setShares({ ...shares, [p.user_id]: e.target.value })
-                      }
-                      required
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div
-              className="form-row"
-              style={{ justifyContent: "space-between", marginTop: "0.4rem" }}
-            >
-              <span className="muted">
-                Configured Monthly Total:{" "}
-                <strong style={{ color: "var(--text-main)" }}>
-                  €{configuredTotal.toFixed(2)}
-                </strong>
-              </span>
-
-              <button type="submit" className="btn-with-icon">
-                <Save size={15} />
-                <span>Save Rent Settings</span>
-              </button>
-            </div>
-          </form>
-        </section>
+        <Link to="/admin" className="icon-link">
+          Configure in Admin <ArrowRight size={14} />
+        </Link>
       )}
     </div>
   );

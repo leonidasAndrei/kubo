@@ -1701,3 +1701,27 @@ button:disabled {
   border-radius: var(--radius-md);
   background: rgba(254, 226, 226, 0.22);
 }
+
+/* =========================================================
+   ADMIN CENTRE INVITE COPY BOX
+   ========================================================= */
+
+.invite-copy-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg-subtle);
+  border: 1px dashed #d5c7b6;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.invite-code-display {
+  font-family: "Plus Jakarta Sans", monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
