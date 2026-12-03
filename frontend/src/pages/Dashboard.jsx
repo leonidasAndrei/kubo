@@ -96,14 +96,14 @@ export default function Dashboard() {
       {/* HERO BANNER WITH CUSTOM ILLUSTRATION */}
       <div className="hero-banner">
         <div className="hero-text">
-          <span className="hero-eyebrow">
+          {/* <span className="hero-eyebrow">
             {apartment.name} · {apartment.members?.length || 0}/{apartment.max_members} Roommates
-          </span>
-          <h1>Ciao, {user.name}!</h1>
+          </span> */}
+          <h1>Welcome home {user.name}!</h1>
           <p>
             {apartment.is_closed
-              ? `Apartment paused: ${apartment.close_reason}`
-              : "Here is what is happening around the flat today."}
+              ? `Apartment is closedd for: ${apartment.close_reason}`
+              : "Here is what is happening around the apartment today."}
           </p>
           <div className="hero-badges">
             <span className={user.is_out_of_town ? "badge badge-warn" : "badge badge-info"}>
@@ -113,7 +113,9 @@ export default function Dashboard() {
                 <><CheckCircle2 size={13} /> At Home</>
               )}
             </span>
-            <span className="badge">Invite: {apartment.invite_code}</span>
+            <span className="badge">Invite:             
+              <strong><code>{apartment.invite_code}</code></strong>
+            </span>
           </div>
         </div>
         
