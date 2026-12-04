@@ -277,7 +277,7 @@ export default function UserProfile() {
             <span className="icon-box icon-box-terracotta">
               <CalendarDays size={17} />
             </span>
-            <span className="muted">Flat Tenure</span>
+            <span className="muted">Apartment Tenure</span>
           </div>
           <div className="big-stat" style={{ fontSize: "1.35rem" }}>
             {tenure.duration}
@@ -316,7 +316,7 @@ export default function UserProfile() {
             <span className="icon-box icon-box-sage">
               <KeyRound size={17} />
             </span>
-            <span className="muted">Flat Invite Code</span>
+            <span className="muted">Invite Code</span>
           </div>
           <div className="big-stat" style={{ fontSize: "1.2rem", letterSpacing: "0.04em" }}>
             {apartment?.invite_code}

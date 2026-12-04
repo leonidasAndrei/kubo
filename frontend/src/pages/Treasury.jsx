@@ -320,7 +320,7 @@ export default function Treasury() {
               <strong>Present Only</strong>
             </div>
             <small>
-              Only {presentMembers.length} roommate(s) at home (skips Away)
+              Only {presentMembers.length} roommate(s) at home
             </small>
           </button>
 

@@ -240,7 +240,14 @@ code {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.25rem 0.35rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background 0.16s ease;
+}
+
+.user-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .avatar-circle {
@@ -452,6 +459,88 @@ code {
   flex-wrap: wrap;
   gap: 0.45rem;
 }
+
+/* =========================================================
+   DASHBOARD PRESENCE DOCK & SPENDING FOOTER
+   ========================================================= */
+
+.presence-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.4rem;
+}
+
+.presence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.presence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.presence-chip.home {
+  border-color: #c3ddd0;
+  background: #f5fbf8;
+}
+
+.presence-chip.home .presence-dot {
+  background: var(--sage);
+  box-shadow: 0 0 0 3px rgba(63, 110, 88, 0.18);
+}
+
+.presence-chip.away {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.presence-chip.away .presence-dot {
+  background: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+}
+
+.presence-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding-left: 0.25rem;
+  border-left: 1px solid var(--border);
+}
+
+.presence-chip.home .presence-tag {
+  color: var(--sage);
+}
+
+.presence-chip.away .presence-tag {
+  color: var(--amber);
+}
+
+.breakdown-total-footer {
+  margin-top: 1.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.breakdown-total-footer strong {
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
 
 /* =========================================================
    AUTH & ONBOARDING CENTERED CARDS

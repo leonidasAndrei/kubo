@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function Sidebar() {
@@ -69,13 +69,13 @@ export default function Sidebar() {
             <span>Treasury</span>
           </NavLink>
 
-          <NavLink to="/profile">
+          {/* <NavLink to="/profile">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
             </svg>
             <span>User Profile</span>
-          </NavLink>
+          </NavLink> */}
 
           {user?.is_admin && (
             <NavLink to="/admin">
@@ -91,7 +91,7 @@ export default function Sidebar() {
 
       {/* Bottom User Card & Logout */}
       <div className="sidebar-footer">
-        <div className="user-chip">
+        <Link to="/profile" className="user-chip" title="Go to User Profile">
           <div className="avatar-circle">
             {user?.name?.charAt(0).toUpperCase() || "U"}
           </div>
@@ -99,7 +99,7 @@ export default function Sidebar() {
             <strong>{user?.name}</strong>
             <span>{user?.is_admin ? "Admin" : "Roommate"}</span>
           </div>
-        </div>
+        </Link>
 
         <button type="button" className="logout-btn" onClick={logout}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

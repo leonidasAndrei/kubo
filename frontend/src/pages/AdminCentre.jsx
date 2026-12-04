@@ -592,7 +592,7 @@ export default function AdminCentre() {
                 ) : (
                   <Unlock size={14} style={{ verticalAlign: "-2px", marginRight: "5px" }} />
                 )}
-                <strong>Mark Apartment as Closed / Paused</strong> (blocks new joins & displays banner)
+                <strong>Mark Apartment as Closed</strong>
               </span>
             </label>
 
