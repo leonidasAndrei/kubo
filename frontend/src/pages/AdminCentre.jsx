@@ -122,6 +122,7 @@ export default function AdminCentre() {
     try {
       const shareList = Object.entries(shares).map(([uid, amount]) => ({
         user_id: Number(uid),
+        room_rent_share: Number(amount),
         amount: Number(amount),
       }));
 
@@ -134,12 +135,24 @@ export default function AdminCentre() {
         shares: shareList,
       });
 
+      const updatedMembers = (apartment.members || []).map((m) =>
+        shares[m.id] !== undefined
+          ? { ...m, room_rent_share: Number(shares[m.id]) }
+          : m
+      );
+
       const updatedUser =
         shares[user.id] !== undefined
           ? { ...user, room_rent_share: Number(shares[user.id]) }
           : user;
 
-      saveSession(updatedUser, { ...apartment, ...res.apartment });
+      saveSession(updatedUser, {
+        ...apartment,
+        ...(res.apartment || {}),
+        members: updatedMembers,
+      });
+
+      await loadRentConfig();
       showToast("Rent mode & room shares saved!");
     } catch (err) {
       setError(err.message);
@@ -154,7 +167,7 @@ export default function AdminCentre() {
     setSavingApt(true);
     setError("");
     try {
-      const res = await apiPatch(`/apartment/${apartment.id}`, {
+      const res = await apiPatch(`/admin/${apartment.id}/details`, {
         admin_id: user.id,
         name: aptName,
         max_members: Number(maxMembers),
@@ -163,7 +176,7 @@ export default function AdminCentre() {
         close_reason: isClosed ? closeReason || "Paused by Admin" : null,
       });
 
-      saveSession(user, res.apartment || res);
+      saveSession(user, res.apartment);
       showToast("Apartment settings & house rules updated!");
     } catch (err) {
       setError(err.message);
@@ -184,12 +197,12 @@ export default function AdminCentre() {
 
     setError("");
     try {
-      const res = await apiPost(`/apartment/${apartment.id}/transfer-admin`, {
+      const res = await apiPost(`/admin/${apartment.id}/transfer`, {
         admin_id: user.id,
-        new_admin_id: member.id,
+        target_user_id: member.id,
       });
       saveSession(
-        { ...user, is_admin: false },
+        res.user || { ...user, is_admin: false },
         res.apartment || apartment
       );
     } catch (err) {
@@ -209,12 +222,9 @@ export default function AdminCentre() {
     setError("");
     try {
       const res = await apiDelete(
-        `/apartment/${apartment.id}/members/${member.id}?admin_id=${user.id}`
+        `/admin/${apartment.id}/members/${member.id}?admin_id=${user.id}`
       );
-      saveSession(user, res.apartment || {
-        ...apartment,
-        members: apartment.members.filter((m) => m.id !== member.id),
-      });
+      saveSession(user, res.apartment);
       showToast(`Removed ${member.name} from the apartment.`);
     } catch (err) {
       setError(err.message);

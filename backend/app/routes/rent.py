@@ -82,17 +82,23 @@ def update_rent_config(apartment_id):
     # Update unequal room shares: shares = [{ "user_id": 1, "amount": 450 }, ...]
     month = data.get("month") or datetime.now(timezone.utc).strftime("%Y-%m")
     for share in data.get("shares", []):
-        member = db.session.get(User, share.get("user_id"))
+        uid = share.get("user_id")
+        amount = float(share.get("room_rent_share", share.get("amount", 0)))
+
+        member = db.session.get(User, uid)
         if member and member.apartment_id == apt.id:
-            amount = float(share.get("amount", 0))
             member.room_rent_share = amount
 
-            # Also sync existing unpaid record for the active month
-            rp = RentPayment.query.filter_by(
-                apartment_id=apt.id, user_id=member.id, month=month
-            ).first()
-            if rp and not rp.is_paid:
-                rp.amount_due = amount
+            if month:
+                payment = RentPayment.query.filter_by(
+                    apartment_id=apt.id, user_id=uid, month=month
+                ).first()
+                if payment:
+                    payment.amount_due = amount
+
+    db.session.commit()
+
+    
 
     db.session.commit()
     return jsonify({"message": "Rent settings updated.", "apartment": apt.to_dict()}), 200

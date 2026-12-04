@@ -378,7 +378,6 @@ export default function BulletinBoard() {
             </div>
             <select value={choreFrequency} onChange={(e) => setChoreFrequency(e.target.value)}>
               <option value="Weekly">Weekly</option>
-              <option value="Tue & Fri">Tue & Fri</option>
               <option value="As needed">As needed</option>
             </select>
             <button type="submit" className="btn-with-icon" title="Add chore">
@@ -525,9 +524,9 @@ export default function BulletinBoard() {
                   checked={choresData.slacker_tax_enabled}
                   onChange={(e) => handleToggleSlackerTax(e.target.checked)}
                 />
-                <span>
+                <span title="Penalty for staying below house average">
                   <Coins size={14} style={{ verticalAlign: "-2px", marginRight: "4px" }} />
-                  <strong>Enable Slacker Tax</strong> (euro penalty below house avg)
+                  <strong>Enable Slacker Tax</strong>
                 </span>
               </label>
 

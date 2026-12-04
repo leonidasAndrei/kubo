@@ -28,10 +28,10 @@ def create_memo():
     data = request.get_json() or {}
     apartment_id = data.get("apartment_id")
     author_id = data.get("author_id")
-    memo_type = data.get("memo_type", "").strip()
-    title = data.get("title", "").strip()
-    details = data.get("details", "").strip() or None
-    event_date = data.get("event_date") or None
+    memo_type = (data.get("memo_type") or "").strip()
+    title = (data.get("title") or "").strip() or None
+    details = (data.get("details") or "").strip() or None
+    event_date = (data.get("event_date") or "").strip() or None
 
     if memo_type not in VALID_TYPES:
         return jsonify({"error": f"Invalid memo_type. Must be one of {list(VALID_TYPES)}"}), 400
